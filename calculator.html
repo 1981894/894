@@ -1,0 +1,472 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="금 중량 계산기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>1981팔구사 | 금 중량 통합 계산기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#192f2b;font:15px/1.5 Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;letter-spacing:-.035em;--green:#144d42;--line:#e0e5e1;--gray:#62736f}
+main,header>div{width:min(1060px,93%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}header>div,.row,h2,button,.field,.quick,.brand{display:flex;align-items:center;gap:10px}header>div,.row{justify-content:space-between}header>div{height:68px}.brand{font-size:20px;font-weight:800;letter-spacing:-.05em}.brand img{display:block;width:auto;height:50px;border-radius:3px}header small{font-weight:bold;color:var(--gray);font-size:14px}
+h1,h2{margin:0;letter-spacing:-.055em}h1{font-size:29px}h2{font-size:19px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}h2 svg{color:var(--green);width:22px;height:22px}.title{margin:30px 0 20px}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}button,select,summary{cursor:pointer}button{justify-content:center;gap:6px;background:white;border:1px solid #d7dfda;border-radius:9px;font-weight:600;font-size:13px;padding:9px 13px}button:hover{background:#edf4f1}button svg{width:16px;height:16px}
+.grid{display:grid;grid-template-columns:39fr 61fr;gap:18px}section,details{background:white;border-radius:17px;border:1px solid var(--line);box-shadow:0 3px 10px #1e3c3005;min-width:0}section{padding:26px}.form{display:grid;gap:20px;align-content:space-between}label,.label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px}.purity-selector{display:flex;background:#f0f3f1;border-radius:11px;padding:4px}.purity-selector button{flex:1;background:none;border:none;font-size:16px;padding:10px 2px}.purity-selector .active{background:var(--green);color:white;box-shadow:0 2px 5px #18372a22}
+.field{white-space:nowrap;height:55px;border:1px solid #ccd6d1;border-radius:10px;padding:0 14px;gap:12px;min-width:0;font-weight:600}.field:focus-within{border-color:#237766;box-shadow:0 0 0 3px #26796017}input,select{background:white;border:none;min-width:0}input{width:100%;font-size:22px;text-align:right;outline:none;letter-spacing:0}input::placeholder{color:#a6b1ae;font-weight:400}input::-webkit-inner-spin-button{appearance:none}select{border-left:1px solid var(--line);padding-left:12px;flex-shrink:0;height:28px;min-width:61px}small{color:var(--gray)}.error{color:#b33}
+.results{display:flex;flex-direction:column;gap:16px}#copy{border:0;padding:6px;color:var(--green)}table{width:100%;border-collapse:collapse;text-align:right;table-layout:fixed}th{text-align:left;width:37%}td,th{padding:14px 11px}thead td,thead th{font-size:13px;color:var(--gray);font-weight:500;padding-block:7px;border-bottom:1px solid var(--line)}tbody td,b tbody{font-size:20px;letter-spacing:-.025em;font-weight:600;overflow-wrap:anywhere}tbody th{font-size:17px}em{display:inline-block;font:500 12px/1.8 Arial,sans-serif;background:#eff2f1;color:#53635f;border-radius:5px;padding:0 7px;vertical-align:middle;margin-left:5px}tbody tr+tr{border-top:1px solid #edf0ed}tbody tr:last-child{background:#faf6eb;color:#865d18}tr:last-child em{background:#f3e6c2;color:#795112}
+.total{margin-top:auto;position:relative;overflow:hidden;background:linear-gradient(110deg,#103c35,#185848);padding:19px 23px;border-radius:12px;color:white;isolation:isolate}.total:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 44% 160% at 106% 138%,transparent 0 12px,#e5cb811e 13px,transparent 14px);mask-image:linear-gradient(100deg,transparent 36%,black)}.total b{color:#f4da9c;white-space:nowrap}.total strong{font-size:31px;overflow-wrap:anywhere;text-align:right}.total .waiting{font-size:20px;line-height:46px}.total small{display:block;text-align:right;color:#d1e2da;margin-top:4px;font-size:13px}
+.quick{margin:18px 0;gap:24px}.quick h2{white-space:nowrap}.quick .field{flex:1}.quick output{flex:.8;text-align:right;font-size:23px;font-weight:bold;color:var(--green);overflow-wrap:anywhere}.quick>svg{color:#87958f}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}details{font-size:14px;color:var(--gray);padding:0 24px}summary{padding:16px 0;font-weight:bold}footer{text-align:center;font-size:12px;color:var(--gray);padding:22px}
+@media(max-width:900px){section{padding:18px}td,th{padding:12px 5px}.quick{gap:12px}em{margin:0}.grid{grid-template-columns:38fr 62fr;gap:12px}}
+
+.quick .error{flex-shrink:1;width:100%}
+.quick:has(.error:not([hidden])){flex-wrap:wrap}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+main,header>div{max-width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right))}
+button,summary,select{touch-action:manipulation}
+button:active{background:#e3eeea}
+.field input{padding-inline:0;scroll-margin-block:64px}
+.form{grid-template-columns:minmax(0,1fr)}
+#goldPriceDetail{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+@media(pointer:coarse),(max-width:740px){
+  select{font-size:16px;height:44px;appearance:none;-webkit-appearance:none;
+    padding:0 23px 0 12px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23314d46' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 2px center/15px}
+  #weightUnit{min-width:62px}
+  #quickType{min-width:85px}
+  input{height:44px}
+  #copy,#reset,.purity-selector button{min-height:44px}
+}
+@media(max-width:740px){
+  main,header>div{width:min(560px,100% - 24px)}
+  header>div{height:54px}
+  .brand{font-size:17px;gap:8px}
+  .brand img{height:40px}
+  .title{margin:12px 0;gap:5px}
+  h1{font-size:clamp(18px,5.6vw,22px)}
+  h2{font-size:17px;gap:7px}
+  .title button{padding:6px 10px;white-space:nowrap}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  section{padding:16px}
+  .form{gap:12px}
+  label,.label{margin-bottom:5px}
+  .field{height:48px;padding:0 12px;gap:9px}
+  input{font-size:20px}
+  .results{gap:8px;padding-top:10px}
+  .results>.row{gap:3px}
+  #copy{margin-right:-5px;white-space:nowrap}
+  th{width:34%}
+  td,th{padding:11px 3px}
+  tbody td,tbody th{font-size:16px;font-variant-numeric:tabular-nums}
+  tbody th{white-space:nowrap}
+  em{font-size:12px;padding:0 4px}
+  .total{padding:13px;margin-top:4px}
+  .total .row{gap:6px;flex-wrap:wrap}
+  .total strong{font-size:clamp(20px,6.1vw,24px);margin-left:auto;min-width:0}
+  .total .waiting{font-size:17px;line-height:36px}
+  .quick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin:12px 0}
+  .quick .field{grid-column:1/-1;grid-row:2}
+  .quick .error{grid-column:1/-1}
+  .quick>svg{display:none}
+  .quick output{grid-row:1;grid-column:2;font-size:19px}
+  .quick:has(.wide-result) output{grid-row:3;grid-column:1/-1}
+  details{padding:0 16px;word-break:keep-all}
+  summary{padding:14px 0}
+  footer{padding:18px 0}
+}
+@media(max-width:374px){
+  main,header>div{width:calc(100% - 16px)}
+  section{padding:12px}
+  .title button{font-size:12px;padding:6px 8px}
+  .title{margin:8px 0}
+  .form{gap:9px}
+  .results{padding-top:6px;gap:4px}
+  h2{font-size:16px}
+  tbody td,tbody th{font-size:15px}
+  td,th{padding:10px 2px}
+  .total{padding:11px}
+  .total .waiting{font-size:15px}
+  #goldPriceDetail{font-size:12px}
+  .quick output{font-size:17px}
+}
+@media(max-width:345px){
+  tbody em{display:block;width:fit-content}
+  td,th{padding-block:5px}
+  th{width:27%}
+}
+@media(max-width:310px){
+  .title,.results>.row{flex-wrap:wrap}
+  .quick output{grid-column:1/-1;grid-row:3}
+}
+</style></head><body><header><div><div class="brand"><img alt="" width="130" height="203" src="data:image/webp;base64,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">1981팔구사</div><small>1돈 = 3.75 g</small></div></header>
+<main><div class="row title"><h1>금 중량 통합 계산기</h1><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>전체 초기화</button></div>
+<div class="grid"><section class="form"><h2><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1"/></svg>기준 정보</h2>
+<div><span class="label">제품 순도</span><div class="purity-selector"><button data-purity="14" class="active" aria-pressed="true">14K</button><button data-purity="18" aria-pressed="false">18K</button><button data-purity="24" aria-pressed="false">순금</button></div></div>
+<div><label for="weightInput">제품 중량</label><div class="field"><input id="weightInput" enterkeyhint="next" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00"><select id="weightUnit" aria-label="중량 단위"><option value="g">g</option><option value="don">돈</option></select></div><small class="error" id="weightInputError" hidden>0 이상의 숫자를 입력하세요.</small></div>
+<div><label for="goldPriceInput">순금 1돈 가격</label><div class="field"><input id="goldPriceInput" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="예) 700,000">원</div></div></section>
+<section class="results"><div class="row"><h2><svg viewBox="0 0 24 24"><path d="M12 3v17M5 6h14M7 21h10M5 6l-4 9h8zM19 6l-4 9h8z"/></svg>중량 환산 결과</h2><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span id="copyLabel">결과 복사</span></button></div>
+<table><thead><tr><th>순도</th><td>그램 (g)</td><td>돈</td></tr></thead><tbody><tr><th>14K <em>손님 안내</em></th><td id="result14Gram"></td><td id="result14Don"></td></tr><tr><th>18K <em>손님 안내</em></th><td id="result18Gram"></td><td id="result18Don"></td></tr><tr><th>순금 <em>총판 결제</em></th><td id="result24Gram"></td><td id="result24Don"></td></tr></tbody></table>
+<div class="total" aria-live="polite"><div class="row"><b>총 금액</b><strong id="goldPriceResult"></strong></div><small id="goldPriceDetail"></small></div></section></div>
+<section class="quick"><h2><svg viewBox="0 0 24 24"><path d="M3 7h18l-5-5m5 15H3l5 5"/></svg>그램 · 돈 빠른 변환</h2><div class="field"><input type="number" id="quickWeight" enterkeyhint="done" aria-label="빠른 변환 중량" min="0" step="any" inputmode="decimal" placeholder="0.00"><select id="quickType" aria-label="변환 방향"><option value="gramToDon">g → 돈</option><option value="donToGram">돈 → g</option></select></div><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg><span id="quickLabel" class="sr"></span><output id="quickResult"></output><small class="error" id="quickWeightError" hidden>0 이상의 숫자를 입력하세요.</small></section>
+<details><summary>계산 기준 및 사용 예시</summary>
+<p>14K 중량에 0.6435를, 18K 중량에 0.825를 곱하면 총판 결제용 순금 중량으로 변환됨. 순금에서 각 순도로 환산할 때는 같은 값으로 나눔.</p>
+<p>환산표의 g 값은 소수점 둘째 자리까지 올림하고, 돈 값과 빠른 변환 결과는 소수점 둘째 자리까지 반올림. 총액은 환산표에 표시된 순금 중량(돈)에 순금 1돈 가격을 곱한 뒤 천 원 단위로 올림.</p>
+<p>(ex) 18K 10g은 순금 8.25g(2.20돈)이고, 순금 1돈 가격이 700,000원 일 경우 총액은 1,540,000원이 됨.</p></details>
+<footer>©Copyright 1981팔구사</footer></main>
+<script>
+    /* =========================
+       기본 설정
+    ========================= */
+
+    const $ = (id) => document.getElementById(id);
+
+    const PURITY_14K = 0.6435;
+    const PURITY_18K = 0.825;
+
+    const GRAMS_PER_DON = 3.75;
+
+    let selectedPurity = "14";
+    let currentPureGoldGram = 0;
+
+
+    /* =========================
+       숫자 처리
+    ========================= */
+
+    // 소수점 둘째 자리까지 올림
+    function ceilToTwoDecimals(number) {
+      return Math.ceil((number - 1e-10) * 100) / 100;
+    }
+
+
+    // 소수점 둘째 자리 표시
+    function formatWeight(number) {
+      return ceilToTwoDecimals(number).toFixed(2);
+    }
+
+
+    /* =========================
+       순도 선택
+    ========================= */
+
+    document
+      .querySelectorAll(".purity-selector button")
+      .forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+          document
+            .querySelectorAll(".purity-selector button")
+            .forEach((item) => {
+              item.classList.remove("active"); item.setAttribute("aria-pressed","false");
+            });
+
+          button.classList.add("active"); button.setAttribute("aria-pressed","true");
+
+          selectedPurity = button.dataset.purity;
+
+          calculateGoldWeight();
+        });
+
+      });
+
+
+    /* =========================
+       금 중량 통합 계산
+    ========================= */
+
+    function calculateGoldWeight() {
+
+      let inputWeight = parseFloat(
+        $("weightInput").value
+      );
+
+
+      // 잘못된 값 처리
+      if (
+        !Number.isFinite(inputWeight) ||
+        inputWeight < 0
+      ) {
+        inputWeight = 0;
+      }
+
+
+      /* 입력값을 g 기준으로 통일 */
+
+      const inputGram =
+        $("weightUnit").value === "don"
+          ? inputWeight * GRAMS_PER_DON
+          : inputWeight;
+
+
+      /* 순금 기준 중량 계산 */
+
+      let pureGoldGram;
+
+      if (selectedPurity === "14") {
+
+        pureGoldGram =
+          inputGram * PURITY_14K;
+
+      } else if (selectedPurity === "18") {
+
+        pureGoldGram =
+          inputGram * PURITY_18K;
+
+      } else {
+
+        pureGoldGram =
+          inputGram;
+      }
+
+
+      /* 14K 환산 */
+
+      const gram14 =
+        selectedPurity === "14"
+          ? inputGram
+          : pureGoldGram / PURITY_14K;
+
+
+      /* 18K 환산 */
+
+      const gram18 =
+        selectedPurity === "18"
+          ? inputGram
+          : pureGoldGram / PURITY_18K;
+
+
+      /* 순금 환산 */
+
+      const gram24 =
+        selectedPurity === "24"
+          ? inputGram
+          : pureGoldGram;
+
+
+      currentPureGoldGram = gram24;
+      calculateGoldPrice();
+
+      /* 결과 출력 */
+
+      updateResult(
+        "14",
+        gram14
+      );
+
+      updateResult(
+        "18",
+        gram18
+      );
+
+      updateResult(
+        "24",
+        gram24
+      );
+    }
+
+
+    /* =========================
+       결과 표시
+    ========================= */
+
+    function formatDon(gram) { return (gram / GRAMS_PER_DON).toFixed(2); }
+
+    function updateResult(purity, gram) {
+
+      $("result" + purity + "Gram")
+        .textContent =
+          formatWeight(gram) + " g";
+
+
+      $("result" + purity + "Don")
+        .textContent =
+          formatDon(gram) + " 돈";
+    }
+
+
+    /* 입력값 변경 감지 */
+
+    $("weightInput")
+      .addEventListener(
+        "input",
+        calculateGoldWeight
+      );
+
+
+    $("weightUnit")
+      .addEventListener(
+        "change",
+        calculateGoldWeight
+      );
+
+
+    /* =========================
+       g ↔ 돈 빠른 변환
+    ========================= */
+
+    function calculateQuickConversion() {
+
+      let inputWeight =
+        parseFloat(
+          $("quickWeight").value
+        );
+
+
+      if (
+        !Number.isFinite(inputWeight) ||
+        inputWeight < 0
+      ) {
+        inputWeight = 0;
+      }
+
+
+      const conversionType =
+        $("quickType").value;
+
+
+      /* g → 돈 */
+
+      if (
+        conversionType === "gramToDon"
+      ) {
+
+        const result =
+          inputWeight / GRAMS_PER_DON;
+
+
+        $("quickLabel")
+          .textContent =
+            "변환된 돈 단위";
+
+
+        $("quickResult")
+          .textContent =
+            result.toFixed(2) + " 돈";
+
+
+      /* 돈 → g */
+
+      } else {
+
+        const result =
+          inputWeight * GRAMS_PER_DON;
+
+
+        $("quickLabel")
+          .textContent =
+            "변환된 g 단위";
+
+
+        $("quickResult")
+          .textContent =
+            result.toFixed(2) + " g";
+      }
+      $("quickResult").classList.toggle("wide-result", $("quickResult").textContent.length > 9);
+    }
+
+
+    $("quickWeight")
+      .addEventListener(
+        "input",
+        calculateQuickConversion
+      );
+
+
+    $("quickType")
+      .addEventListener(
+        "change",
+        calculateQuickConversion
+      );
+
+
+
+    /* 금액 계산: 환산표에 표시된 순금 돈 수을 기준으로 천 원 단위 올림 */
+    const goldPriceInput = $("goldPriceInput");
+    function calculateGoldPrice() {
+      $("goldPriceResult").classList.toggle("waiting", !Number(goldPriceInput.value.replace(/,/g,"")));
+      const raw = goldPriceInput.value.replace(/[^0-9]/g, "");
+      const pricePerDon = Number(raw);
+      if (!raw || !Number.isFinite(pricePerDon) || pricePerDon <= 0) {
+        $("goldPriceResult").textContent = "시세를 입력하세요";
+        $("goldPriceDetail").textContent = "환산표 순금 중량(돈) × 1돈 가격";
+        return;
+      }
+      const pureDon = formatDon(currentPureGoldGram);
+      if (!/^\d+\.\d{2}$/.test(pureDon)) {
+        $("goldPriceResult").textContent = "중량을 확인하세요";
+        $("goldPriceDetail").textContent = "";
+        return;
+      }
+      const hundredths = BigInt(pureDon.replace(".", ""));
+      const roundedPrice = ((hundredths * BigInt(raw) + 99999n) / 100000n) * 1000n;
+      $("goldPriceResult").textContent = (roundedPrice || 0).toLocaleString("ko-KR") + "원";
+      $("goldPriceDetail").textContent =
+        "순금 " + pureDon + "돈 × " + pricePerDon.toLocaleString("ko-KR") + "원 (천 원 올림)";
+    }
+    goldPriceInput.addEventListener("input", () => {
+      const digits = goldPriceInput.value.replace(/[^0-9]/g, "");
+      const pos = goldPriceInput.value.slice(0,goldPriceInput.selectionStart).replace(/[^0-9]/g,"").length;
+      goldPriceInput.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+      let i=0,n=0;
+      while(i<goldPriceInput.value.length && n<pos){if(goldPriceInput.value[i++]!==",") n++}
+      goldPriceInput.setSelectionRange(i,i);
+      calculateGoldPrice();
+    });
+
+    /* =========================
+       최초 실행
+    ========================= */
+
+    calculateGoldWeight();
+    calculateQuickConversion();
+
+  
+    for(const id of ["weightInput","quickWeight"]){
+      $(id).addEventListener("input",()=>$(id+"Error").hidden=$(id).validity.valid);
+    }
+    $("reset").onclick=()=>{
+      for(const id of ["weightInput","quickWeight","goldPriceInput"]) $(id).value="";
+      $("weightUnit").selectedIndex=$("quickType").selectedIndex=0;
+      $("weightInputError").hidden=$("quickWeightError").hidden=true;
+      document.querySelector("[data-purity]").click();
+      calculateQuickConversion();
+      $("weightInput").focus();
+    };
+    $("weightInput").onkeydown=e=>{
+      if(e.key==="Enter"){
+        e.preventDefault();
+        goldPriceInput.focus();
+        goldPriceInput.select();
+      }
+    };
+    for(const field of [goldPriceInput,$("quickWeight")]){
+      field.addEventListener("keydown",e=>{
+        if(e.key!=="Enter")return;
+        e.preventDefault();
+        field.blur();
+        if(matchMedia("(max-width:740px)").matches)
+          document.querySelector(field===goldPriceInput?".results":".quick").scrollIntoView({block:"nearest"});
+      });
+    }
+    $("copy").onclick=async()=>{
+      const lines=[(selectedPurity==="24"?"순금":selectedPurity+"K")+" "+($("weightInput").value||0)+($("weightUnit").value==="g"?"g":"돈")];
+      for(const p of ["14","18","24"])lines.push((p==="24"?"총판 결제 순금":"손님 안내 "+p+"K")+"  "+$("result"+p+"Gram").textContent+" / "+$("result"+p+"Don").textContent);
+      if(goldPriceInput.value)lines.push("순금 1돈 "+goldPriceInput.value+"원","총 금액 "+$("goldPriceResult").textContent);
+      const t=lines.join("\n");
+      try{await navigator.clipboard.writeText(t)}catch{
+        const a=document.createElement("textarea");
+        a.value=t;
+        a.readOnly=true;
+        a.style.cssText="position:fixed;left:0;top:0;opacity:0;font-size:16px";
+        document.body.append(a);
+        a.focus({preventScroll:true});
+        a.select();
+        a.setSelectionRange(0,t.length);
+        let ok=false;
+        try{ok=document.execCommand("copy")}catch{}finally{a.remove()}
+        if(!ok){prompt("결과를 복사하세요",t);return}
+      }
+      $("copyLabel").textContent="복사 완료";setTimeout(()=>$("copyLabel").textContent="결과 복사",1600)
+    };
+  </script>
+
+</body>
+</html>
